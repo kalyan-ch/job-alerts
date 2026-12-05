@@ -30,7 +30,7 @@ import java.util.stream.Stream;
 @Component
 public class Runs {
     private static final Logger log = LoggerFactory.getLogger(Runs.class);
-    static final List<String> STEPS = List.of("reset-local", "reset-claude", "fetch", "score", "score-claude", "send", "check-slugs");   // run order
+    static final List<String> STEPS = List.of("reset-local", "reset-claude", "fetch", "score", "score-claude", "check-slugs");   // run order
     static final List<String> FULL = List.of("fetch", "score", "send");
 
     public record Run(long id, String steps, boolean skipWorkday, String triggeredBy, String state, String step,

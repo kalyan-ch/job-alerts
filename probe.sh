@@ -1,5 +1,5 @@
 #!/bin/bash
-# Probe each slug against all 3 ATS boards. Prints "board slug count" for hits.
+# Probe each slug against Greenhouse, Lever, Ashby, SmartRecruiters. Prints "board slug count" for hits.
 # Usage: ./probe.sh candidates.txt > companies.yml
 
 while read -r slug; do
@@ -21,6 +21,12 @@ while read -r slug; do
       | jq -r '.jobs | length' 2>/dev/null)
   if [ -n "$n" ] && [ "$n" != "null" ] && [ "$n" -gt 0 ] 2>/dev/null; then
     echo "  - { board: ashby, slug: $slug }   # $n jobs"; continue
+  fi
+
+  n=$(curl -sf --max-time 8 "https://api.smartrecruiters.com/v1/companies/$slug/postings?limit=1" \
+      | jq -r '.totalFound' 2>/dev/null)
+  if [ -n "$n" ] && [ "$n" != "null" ] && [ "$n" -gt 0 ] 2>/dev/null; then
+    echo "  - { board: smartrecruiters, slug: $slug }   # $n jobs"; continue
   fi
 
   echo "# MISS: $slug" >&2

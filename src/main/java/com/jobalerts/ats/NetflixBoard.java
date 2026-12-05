@@ -27,6 +27,7 @@ public class NetflixBoard implements Board {
 
     NetflixBoard(Http http, Prefilter filter) { this.http = http; this.filter = filter; }
 
+    @Override public boolean prefilters() { return true; }
     @Override public String name() { return "netflix"; }
 
     @Override
@@ -35,6 +36,7 @@ public class NetflixBoard implements Board {
         for (int start = 0; start < MAX_JOBS; start += PAGE) {
             var page = http.get(BASE + "?domain=netflix.com&" + slug + "&start=" + start + "&num=" + PAGE)
                     .path("positions");
+            if (start == 0 && page.isEmpty()) throw new IllegalStateException("no listings for " + slug);
             for (var p : page) {
                 if (!filter.listingOk(p.path("name").asString(""), p.path("location").asString(""))) continue;
                 Http.pause(GAP);   // ~170 detail calls back to back trips their 429

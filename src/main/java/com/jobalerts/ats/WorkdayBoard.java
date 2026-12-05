@@ -27,6 +27,7 @@ public class WorkdayBoard implements Board {
 
     WorkdayBoard(Http http, Prefilter filter) { this.http = http; this.filter = filter; }
 
+    @Override public boolean prefilters() { return true; }
     @Override public String name() { return "workday"; }
 
     /** synchronized: tenants run one at a time. All of *.myworkdayjobs.com sits behind one Cloudflare,
@@ -43,6 +44,7 @@ public class WorkdayBoard implements Board {
         for (int offset = 0; offset < MAX_JOBS; offset += PAGE) {
             var page = http.post(base + "/jobs", Map.of("limit", PAGE, "offset", offset, "searchText", parts[3]))
                     .path("jobPostings");
+            if (offset == 0 && page.isEmpty()) throw new IllegalStateException("no listings for " + slug);
             for (var p : page)
                 if (filter.listingOk(p.path("title").asString(""), p.path("locationsText").asString("")))
                     jobs.add(detail(base, tenant, p.path("externalPath").asString("")));

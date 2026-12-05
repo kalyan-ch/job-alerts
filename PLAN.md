@@ -28,6 +28,8 @@ Free, structured, no keys, no rate limits.
 | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/{co}/jobs?content=true` |
 | Lever | `https://api.lever.co/v0/postings/{co}?mode=json` |
 | Ashby | `https://api.ashbyhq.com/posting-api/job-board/{co}` |
+| SmartRecruiters | `https://api.smartrecruiters.com/v1/companies/{Co}/postings` (+ detail call) |
+| Eightfold | `https://{host}/api/pcsx/search?domain={domain}` (+ detail call) — Microsoft, Qualcomm |
 
 `companies.yml` holds `{board, slug}` list — **107 verified**, every slug probed live against all three boards (2026-09-18). `probe.sh candidates.txt` regenerates it; add names to `candidates.txt` and re-run to grow.
 

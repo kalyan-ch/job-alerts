@@ -172,18 +172,14 @@ function CompareView({ rows }) {
   )
 }
 
-// Pinned company tabs: same view as clicking a company name on a card.
-const COMPANY_TABS = ['netflix', 'nvidia', 'databricks', 'google', 'apple']
+// Pinned companies: same view as clicking a company name on a card.
+const COMPANIES = ['netflix', 'nvidia', 'databricks', 'google', 'apple', 'amazon']
 
-function Tabs({ tab, company }) {
+function Tabs({ tab }) {
   return (
     <nav className="tabs">
       {Object.entries(TABS).map(([k, v]) => (
         <a key={k} href={`?tab=${k}`} className="tab" aria-current={k === tab ? 'page' : undefined}>{v.label}</a>
-      ))}
-      <span className="tab-sep" aria-hidden="true" />
-      {COMPANY_TABS.map((c) => (
-        <a key={c} href={`?company=${c}`} className="tab company-tab" aria-current={c === company ? 'page' : undefined}>{c}</a>
       ))}
     </nav>
   )
@@ -192,14 +188,23 @@ function Tabs({ tab, company }) {
 // Top tab only. claude fetches Claude's own top 100 (server-side); date re-sorts the local top 100, undated last.
 const SORTS = { score: 'Local score', claude: 'Claude score', date: 'Date' }
 
-function SortLinks({ sort }) {
+// Company chips on the left (the active one clears back to Latest), sort on the right.
+function Toolbar({ company, sort }) {
   return (
-    <nav className="sort" aria-label="Sort">
-      Sort by
-      {Object.entries(SORTS).map(([k, label]) => (
-        <a key={k} href={`?tab=top&sort=${k}`} aria-current={k === sort ? 'page' : undefined}>{label}</a>
-      ))}
-    </nav>
+    <div className="toolbar">
+      <nav className="chips" aria-label="Company">
+        {COMPANIES.map((c) => c === company
+          ? <a key={c} href="?" className="chip" aria-current="page" title="Clear filter">{c} ×</a>
+          : <a key={c} href={`?company=${c}`} className="chip">{c}</a>)}
+      </nav>
+      {sort && (
+        <nav className="segmented" aria-label="Sort">
+          {Object.entries(SORTS).map(([k, label]) => (
+            <a key={k} href={`?tab=top&sort=${k}`} aria-current={k === sort ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      )}
+    </div>
   )
 }
 
@@ -275,15 +280,14 @@ export default async function Page({ searchParams }) {
           </p>
         </div>
         <div className="stats">
-          <Stat label="jobs" value={jobs.length} />
-          <Stat label="scored" value={scored.length} />
+          {scored.length < jobs.length && <Stat label="scored" value={`${scored.length}/${jobs.length}`} />}
           <Stat label="local 70+" value={scored.filter((j) => j.score >= 70).length} />
           {claudeScored.length > 0 && <Stat label="Claude 70+" value={claudeScored.filter((j) => j.claudeScore >= 70).length} />}
-          <Stat label="companies" value={new Set(jobs.map((j) => j.company)).size} />
+          {!company && <Stat label="companies" value={new Set(jobs.map((j) => j.company)).size} />}
         </div>
       </header>
-      <Tabs tab={tab} company={company} />
-      {tab === 'top' && <SortLinks sort={sort} />}
+      <Tabs tab={tab} />
+      <Toolbar company={company} sort={tab === 'top' ? sort : null} />
       {jobs.length === 0
         ? tab === 'top' && sort === 'claude'
           ? <div className="empty"><h2>No Claude scores yet</h2><p>Run <b>Claude score</b> from the <a href="?tab=runs">Runs</a> tab.</p></div>

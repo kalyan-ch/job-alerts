@@ -45,7 +45,7 @@ public class AtsClient {
         }
     }
 
-    /** Fetches every slug in companies.yml and lists the ones that error or return 0 jobs: stale entries to fix. */
+    /** Fetches every slug in companies.yml and lists the ones that error or return 0 jobs (0 is fine for prefiltering boards): stale entries to fix. */
     public List<String> badSlugs(boolean skipWorkday) {
         List<Future<String>> futures;
         try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
@@ -59,7 +59,7 @@ public class AtsClient {
         Board board = boards.get(c.board());
         if (board == null) return id + ": no Board implementation";
         try {
-            return board.fetch(c.slug()).isEmpty() ? id + ": 0 jobs" : null;
+            return board.fetch(c.slug()).isEmpty() && !board.prefilters() ? id + ": 0 jobs" : null;
         } catch (Exception e) {
             return id + ": " + brief(e);
         }

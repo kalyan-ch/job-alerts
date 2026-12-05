@@ -1,5 +1,6 @@
 package com.jobalerts.ats;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
@@ -29,11 +30,18 @@ public class Http {
     }
 
     public JsonNode get(String url) {
-        return retry(() -> client.get().uri(url).retrieve().body(JsonNode.class), BACKOFF);
+        return retry(() -> nonEmpty(url, client.get().uri(url).retrieve().toEntity(JsonNode.class)), BACKOFF);
     }
 
     public JsonNode post(String url, Object body) {
-        return retry(() -> client.post().uri(url).body(body).retrieve().body(JsonNode.class), BACKOFF);
+        return retry(() -> nonEmpty(url, client.post().uri(url).body(body).retrieve().toEntity(JsonNode.class)), BACKOFF);
+    }
+
+    /** Redirects aren't followed, so a 3xx (e.g. Workday's maintenance redirect) arrives as an empty "success". */
+    private static JsonNode nonEmpty(String url, ResponseEntity<JsonNode> r) {
+        if (r.getBody() != null) return r.getBody();
+        var to = r.getHeaders().getLocation();
+        throw new IllegalStateException("empty response " + r.getStatusCode() + " from " + url + (to == null ? "" : " -> " + to));
     }
 
     /** Raw page body, for the boards that scrape HTML. */

@@ -33,7 +33,7 @@ companies:
   - { board: ashby, slug: harvey }   # 299 jobs
   - { board: ashby, slug: writer }   # 51 jobs
   - { board: ashby, slug: cohere }   # 142 jobs
-  - { board: lever, slug: anyscale }   # 1 jobs
+  - { board: ashby, slug: anyscale }   # 24 jobs (moved from lever 2026-11-26)
   - { board: ashby, slug: modal }   # 34 jobs
   - { board: ashby, slug: langchain }   # 106 jobs
   - { board: ashby, slug: llamaindex }   # 9 jobs
@@ -104,7 +104,6 @@ companies:
   - { board: greenhouse, slug: recursionpharmaceuticals }   # 16 jobs
   - { board: lever, slug: grailbio }   # 20 jobs
   - { board: greenhouse, slug: flyzipline }   # 340 jobs
-  - { board: greenhouse, slug: eventbriteinc }   # 1 jobs
   - { board: greenhouse, slug: wizinc }   # 136 jobs
   # Added 2026-09-18 — larger-cap names that do use these boards.
   - { board: lever, slug: spotify }   # 71 jobs
@@ -234,8 +233,8 @@ companies:
   - { board: ashby, slug: expensify }   # 3 jobs
   - { board: ashby, slug: clerk }   # 2 jobs
   - { board: ashby, slug: mux }   # 1 jobs
-  - { board: lever, slug: shieldai }   # 656 jobs
   - { board: lever, slug: includedhealth }   # 48 jobs
+  # Removed 2026-11-26 — empty on every board: shieldai, eventbriteinc. Canva has no US jobs.
 
   # Workday — big tech runs no Greenhouse/Lever/Ashby board. Slug is
   # tenant/wdN/site/searchText; the search term is required because these
@@ -254,7 +253,7 @@ companies:
   - { board: workday, slug: "marvell/wd1/MarvellCareers/software engineer" }           # 311 matches
   - { board: workday, slug: "visa/wd5/Visa/software engineer" }                        # 214 matches
   - { board: workday, slug: "workday/wd5/Workday/software engineer" }                  # 163 matches
-  - { board: workday, slug: "autodesk/wd1/Ext/software engineer" }                     # 133 matches
+  - { board: workday, slug: "autodesk/wd1/Ext/software engineer" }                     # 133 matches; down to 6 board-wide 2026-11-26
   - { board: workday, slug: "broadcom/wd1/External_Career/software engineer" }         # 132 matches
   - { board: workday, slug: "disney/wd5/disneycareer/software engineer" }              # 131 matches
   - { board: workday, slug: "crowdstrike/wd5/crowdstrikecareers/software engineer" }   # 128 matches
@@ -263,9 +262,33 @@ companies:
   - { board: workday, slug: "zillow/wd5/Zillow_Group_External/software engineer" }     # 56 matches
   - { board: workday, slug: "capitalone/wd12/Capital_One/software engineer" }          # 1101 matches, mostly VA/NY
 
+  # Added 2026-11-25 — tenants with Bay Area engineering offices. Skipped pharma, banks, defense, consulting.
+  - { board: workday, slug: "micron/wd1/External/software engineer" }                 # 533 matches
+  - { board: workday, slug: "amat/wd1/External/software engineer" }                   # 607 matches (Applied Materials)
+  - { board: workday, slug: "hpe/wd5/Jobsathpe/software engineer" }                   # 758 matches
+  - { board: workday, slug: "analogdevices/wd1/External/software engineer" }          # 670 matches
+  - { board: workday, slug: "motorolasolutions/wd5/Careers/software engineer" }       # 511 matches
+  - { board: workday, slug: "generalmotors/wd5/Careers_GM/software engineer" }        # 400 matches
+  - { board: workday, slug: "mastercard/wd1/CorporateCareers/software engineer" }     # 242 matches
+  - { board: workday, slug: "tmobile/wd1/External/software engineer" }                # 126 matches
+  - { board: workday, slug: "target/wd5/targetCareers/software engineer" }            # 123 matches
+  - { board: workday, slug: "equinix/wd1/External/software engineer" }                # 86 matches
+  - { board: workday, slug: "ciena/wd5/Careers/software engineer" }                   # 82 matches
+  - { board: workday, slug: "illumina/wd1/illumina-careers/software engineer" }       # 45 matches
+  - { board: workday, slug: "verizon/wd12/verizon-careers/software engineer" }        # 44 matches
+  - { board: workday, slug: "warnerbros/wd5/global/software engineer" }               # 24 matches
+  - { board: workday, slug: "sonyglobal/wd1/SonyGlobalCareers/software engineer" }    # 17 matches
+  - { board: workday, slug: "zoom/wd5/Zoom/software engineer" }                       # 8 matches
+
   # Own career sites. Slug is the site's search query string; the board adds paging.
   - { board: amazon, slug: "base_query=software engineer&normalized_country_code[]=USA&normalized_state_name[]=California" }  # 330 matches
   - { board: netflix, slug: "query=software engineer" }                                     # 169 matches, all locations
+
+  # Eightfold pcsx — slug is host/domain/query. See EightfoldBoard.
+  - { board: eightfold, slug: "apply.careers.microsoft.com/microsoft.com/query=software engineer&location=California" }  # 128 matches
+  - { board: eightfold, slug: "careers.qualcomm.com/qualcomm.com/query=software engineer&location=California" }          # 562 matches
+  # SmartRecruiters — slug is Company/query; company is case-sensitive. See SmartRecruitersBoard.
+  - { board: smartrecruiters, slug: "ServiceNow/q=software engineer&country=us" }   # 302 matches
 
   # Scraped HTML — no API. Breaks on a site redesign; shows as "fetch failed" in the log. See ScrapeTest.
   - { board: google, slug: "q=software engineer&location=California, USA" }                 # 727 matches
